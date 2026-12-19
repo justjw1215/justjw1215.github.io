@@ -1,15 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="HOO JIA WEI's SCST1133 Data Engineering E-Portfolio at Universiti Teknologi Malaysia.">
+  <meta name="color-scheme" content="light dark">
   <title>HOO JIA WEI | E-Portfolio</title>
+
+  <!-- Apply the saved theme before the page paints, so there is no white flash in dark mode -->
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        theme = localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
   <link rel="stylesheet" href="style.css">
   <!-- Devicon Icon Library -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
   <!-- Main Navigation -->
   <header class="site-header">
@@ -17,7 +35,7 @@
       <img src="images/LOGO-UTM.png" alt="UTM Logo">
     </a>
 
-    <nav aria-label="Main navigation">
+    <nav id="site-nav" aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#journey">Learning Journey</a>
       <a href="#work">Selected Work</a>
@@ -25,9 +43,22 @@
       <a href="#summary">Summary</a>
       <a href="#sources">Sources</a>
     </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <!-- Moon (shown in light mode) -->
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <!-- Sun (shown in dark mode) -->
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- A. Home and Professional Profile -->
     <section class="hero" id="home">
@@ -37,7 +68,7 @@
         <h1>Hello, I'm<br><span>HOO JIA WEI.</span></h1>
 
         <p class="hero-lead">
-          I am a <span class="typing-text"></span><br>
+          I am a <span class="typing-text">Data Engineering Student.</span><br>
           Data Engineering student exploring programming, data systems and the technologies that turn data into useful information.
         </p>
 
@@ -59,7 +90,7 @@
     </section>
 
     <!-- Professional Profile -->
-    <section class="section" id="profile">
+    <section class="section reveal" id="profile">
       <div class="section-heading">
         <p class="eyebrow">01 / ABOUT ME</p>
         <h2>Professional Profile</h2>
@@ -153,16 +184,184 @@
       </div>
     </section>
 
-    <!-- B. Learning Journey: Content to be added later -->
-    <section class="section" id="journey">
+    <!-- B. Learning Journey -->
+    <section class="section section-tinted reveal" id="journey">
       <div class="section-heading">
-        <p class="eyebrow">MY PROGRESS</p>
+        <p class="eyebrow">02 / MY PROGRESS</p>
         <h2>Learning Journey</h2>
+        <p>
+          SCST1133 is organised around six themes. Each one builds on the last, so I have
+          arranged my work the same way. Select a theme to see what it covers, which of my
+          artifacts shows it, and how it connects to the next theme.
+        </p>
+      </div>
+
+      <div class="journey-meter" aria-live="polite">
+        <p><strong id="meter-text">5 of 6</strong> themes have evidence in this portfolio so far.</p>
+        <div class="meter-bar"><span id="meter-fill"></span></div>
+      </div>
+
+      <div class="journey-layout">
+
+        <div class="journey-tabs" role="tablist" aria-label="SCST1133 course themes" aria-orientation="vertical">
+          <button class="journey-tab" role="tab" id="tab-foundations" aria-controls="panel-foundations" aria-selected="true" data-status="done" type="button">
+            <span class="tab-num">01</span>
+            <span class="tab-text"><strong>Foundations</strong><small>Computing concepts and digital tools</small></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+          <button class="journey-tab" role="tab" id="tab-landscape" aria-controls="panel-landscape" aria-selected="false" tabindex="-1" data-status="done" type="button">
+            <span class="tab-num">02</span>
+            <span class="tab-text"><strong>Landscape</strong><small>Data engineering and the data landscape</small></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+          <button class="journey-tab" role="tab" id="tab-ecosystem" aria-controls="panel-ecosystem" aria-selected="false" tabindex="-1" data-status="done" type="button">
+            <span class="tab-num">03</span>
+            <span class="tab-text"><strong>Ecosystem</strong><small>Industry roles, components and collaboration</small></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+          <button class="journey-tab" role="tab" id="tab-lifecycle" aria-controls="panel-lifecycle" aria-selected="false" tabindex="-1" data-status="done" type="button">
+            <span class="tab-num">04</span>
+            <span class="tab-text"><strong>Lifecycle</strong><small>Data acquisition and engineering workflow</small></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+          <button class="journey-tab" role="tab" id="tab-responsibility" aria-controls="panel-responsibility" aria-selected="false" tabindex="-1" data-status="soon" type="button">
+            <span class="tab-num">05</span>
+            <span class="tab-text"><strong>Responsibility</strong><small>Management, governance and ethics</small></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+          <button class="journey-tab" role="tab" id="tab-innovation" aria-controls="panel-innovation" aria-selected="false" tabindex="-1" data-status="done" type="button">
+            <span class="tab-num">06</span>
+            <span class="tab-text"><strong>Innovation</strong><small>Emerging areas and design thinking</small></span>
+            <span class="tab-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="journey-panels">
+
+          <div class="journey-panel" role="tabpanel" id="panel-foundations" aria-labelledby="tab-foundations" tabindex="0">
+            <div class="panel-top">
+              <p class="eyebrow">THEME 01</p>
+              <span class="status status-completed">Evidence added</span>
+            </div>
+            <h3>Foundations</h3>
+            <p>
+              This theme covers computing concepts and digital tools. I practised it by building this
+              e-portfolio itself with HTML, CSS and JavaScript, then using Git and GitHub Pages to version
+              and publish it. Managing a project in a repository is a small version of how data
+              engineering teams keep their work organised and shareable.
+            </p>
+            <h4>My evidence</h4>
+            <ul class="evidence-list">
+              <li><a href="#profile">This e-portfolio and my technical skills</a></li>
+            </ul>
+            <div class="chip-row"><span class="clo-chip">CLO1 · Explain</span></div>
+            <p class="panel-next"><strong>Leads to →</strong> Landscape: once I could use the basic tools, I needed to see where they fit in real data work.</p>
+          </div>
+
+          <div class="journey-panel" role="tabpanel" id="panel-landscape" aria-labelledby="tab-landscape" tabindex="0" hidden>
+            <div class="panel-top">
+              <p class="eyebrow">THEME 02</p>
+              <span class="status status-completed">Evidence added</span>
+            </div>
+            <h3>Landscape</h3>
+            <p>
+              This theme covers data engineering and the wider data landscape. The ORTECH industry talk
+              showed me how data architecture and system design, data processing and deployment fit together
+              in a working environment, rather than as separate topics.
+            </p>
+            <h4>My evidence</h4>
+            <ul class="evidence-list">
+              <li><a href="#ortech-talk">Industry Talk 2: ORTECH</a></li>
+            </ul>
+            <div class="chip-row"><span class="clo-chip">CLO1 · Explain</span></div>
+            <p class="panel-next"><strong>Leads to →</strong> Ecosystem: after seeing the landscape, I wanted to understand the roles and teamwork behind it.</p>
+          </div>
+
+          <div class="journey-panel" role="tabpanel" id="panel-ecosystem" aria-labelledby="tab-ecosystem" tabindex="0" hidden>
+            <div class="panel-top">
+              <p class="eyebrow">THEME 03</p>
+              <span class="status status-completed">Evidence added</span>
+            </div>
+            <h3>Ecosystem</h3>
+            <p>
+              This theme covers industry roles, components and collaboration. The ORTECH talk explained that a
+              successful project needs planning, suitable architecture and workflow coordination, not only
+              programming. The lifecycle video assignment gave me practice at working with others to explain
+              technical ideas.
+            </p>
+            <h4>My evidence</h4>
+            <ul class="evidence-list">
+              <li><a href="#ortech-talk">Industry Talk 2: ORTECH</a></li>
+              <li><a href="#lifecycle-video">Video: Data Engineering Lifecycle</a></li>
+            </ul>
+            <div class="chip-row"><span class="clo-chip">CLO1 · Explain</span></div>
+            <p class="panel-next"><strong>Leads to →</strong> Lifecycle: the next step is to follow how data moves through those components.</p>
+          </div>
+
+          <div class="journey-panel" role="tabpanel" id="panel-lifecycle" aria-labelledby="tab-lifecycle" tabindex="0" hidden>
+            <div class="panel-top">
+              <p class="eyebrow">THEME 04</p>
+              <span class="status status-completed">Evidence added</span>
+            </div>
+            <h3>Lifecycle</h3>
+            <p>
+              This theme covers the data engineering lifecycle and acquisition workflow. My video explains how data
+              moves from where it is created to where it delivers value, and the ORTECH talk added the
+              practical side: orchestration, processing and deployment.
+            </p>
+            <h4>My evidence</h4>
+            <ul class="evidence-list">
+              <li><a href="#lifecycle-video">Video: Data Engineering Lifecycle</a></li>
+              <li><a href="#ortech-talk">Industry Talk 2: ORTECH</a></li>
+            </ul>
+            <div class="chip-row"><span class="clo-chip">CLO2 · Construct</span></div>
+            <p class="panel-next"><strong>Leads to →</strong> Responsibility: every stage of the lifecycle also raises questions about quality, governance and ethics.</p>
+          </div>
+
+          <div class="journey-panel" role="tabpanel" id="panel-responsibility" aria-labelledby="tab-responsibility" tabindex="0" hidden>
+            <div class="panel-top">
+              <p class="eyebrow">THEME 05</p>
+              <span class="status status-soon">Coming soon</span>
+            </div>
+            <h3>Responsibility</h3>
+            <p>
+              This theme covers management, governance and ethics. I do not have a major artifact for it yet and I
+              will add one as the course continues. For now, I try to practise it in this portfolio by crediting
+              my sources, stating how AI tools helped me and not publishing private details.
+            </p>
+            <h4>My evidence</h4>
+            <ul class="evidence-list">
+              <li><a href="#sources">Sources &amp; Acknowledgements</a></li>
+            </ul>
+            <div class="chip-row"><span class="clo-chip">CLO3 · Develop</span></div>
+            <p class="panel-next"><strong>Leads to →</strong> Innovation: responsible practice shapes how new ideas and technologies should be used.</p>
+          </div>
+
+          <div class="journey-panel" role="tabpanel" id="panel-innovation" aria-labelledby="tab-innovation" tabindex="0" hidden>
+            <div class="panel-top">
+              <p class="eyebrow">THEME 06</p>
+              <span class="status status-completed">Evidence added</span>
+            </div>
+            <h3>Innovation</h3>
+            <p>
+              This theme covers emerging areas and design thinking. The Metacognitive Learning talk showed me how
+              creative thinking and reflecting on my own thinking can lead to better solutions, for example when
+              designing something in cloud computing.
+            </p>
+            <h4>My evidence</h4>
+            <ul class="evidence-list">
+              <li><a href="#industry-talk">Industry Talk 1: Metacognitive Learning</a></li>
+            </ul>
+            <div class="chip-row"><span class="clo-chip">CLO3 · Develop</span></div>
+            <p class="panel-next"><strong>Leads back to →</strong> Foundations: new ideas still depend on solid computing basics, so the journey loops.</p>
+          </div>
+
+        </div>
       </div>
     </section>
 
     <!-- C. Selected Work and Evidence -->
-    <section class="section" id="work">
+    <section class="section reveal" id="work">
       <div class="section-heading">
         <p class="eyebrow">03 / COURSE EVIDENCE</p>
 
@@ -173,91 +372,263 @@
         </p>
       </div>
 
-      <article class="artifact-card" id="industry-talk">
+      <div class="filter-bar" role="group" aria-label="Filter artifacts">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span>3</span></button>
+        <button class="filter-btn" type="button" data-filter="talk" aria-pressed="false">Industry talks <span>2</span></button>
+        <button class="filter-btn" type="button" data-filter="video" aria-pressed="false">Video <span>1</span></button>
+      </div>
 
-        <div class="artifact-number">01</div>
+      <div class="artifact-list">
 
-        <div class="artifact-body">
+        <!-- Artifact 1: Industry Talk 1 -->
+        <article class="artifact-card" id="industry-talk" data-type="talk">
 
-          <div class="artifact-meta">
-            <span>INDUSTRY INSIGHTS</span>
-            <span class="status status-completed">Participated</span>
-          </div>
+          <div class="artifact-number">01</div>
 
-          <h3>Industry Talk: Metacognitive Learning</h3>
+          <div class="artifact-body">
 
-          <p>
-            I participated in an Industry Talk delivered by
-            Dr Zahari Othman from the Centre for Teaching Thinking
-            and Innovation (CenT-TI), at Universiti Teknologi Malaysia,
-            Skudai, Johor.
-          </p>
-
-          <div class="talk-details">
-
-            <div>
-              <span class="fact-label">Speaker</span>
-              <strong>Dr Zahari Othman</strong>
+            <div class="artifact-meta">
+              <span>INDUSTRY INSIGHTS</span>
+              <span class="status status-completed">Participated</span>
+              <span class="status status-group">Group of 4</span>
+              <span class="clo-chip">CLO3</span>
             </div>
 
-            <div>
-              <span class="fact-label">Organisation</span>
-              <strong>Centre for Teaching Thinking and Innovation (CenT-TI)</strong>
-            </div>
+            <h3>Industry Talk: Metacognitive Learning</h3>
 
-            <div>
-              <span class="fact-label">Location</span>
-              <strong>UTM Skudai, Johor</strong>
-            </div>
+            <p>
+              I participated in an Industry Talk delivered by
+              Dr Zahari Othman from the Centre for Teaching Thinking
+              and Innovation (CenT-TI), at Universiti Teknologi Malaysia,
+              Skudai, Johor.
+            </p>
 
-            <div>
-              <span class="fact-label">Main Topics</span>
-              <strong>HOTS, Cognition, Metacognition and Creative Thinking</strong>
-            </div>
+            <div class="talk-details">
 
-          </div>
-
-          <h4>Key Topics</h4>
-
-          <ul>
-            <li>Higher-Order Thinking Skills (HOTS)</li>
-            <li>Cognition and metacognition</li>
-            <li>Creative thinking and problem-solving</li>
-          </ul>
-
-          <h4>Event Photos</h4>
-
-          <!-- Interactive Image Slider Container -->
-          <div class="slider-container">
-            <div class="slider-wrapper">
-              
-              <!-- Slide 1 -->
-              <div class="slide active">
-                <img src="images/industry-talk-1.jpg" alt="Industry Talk Photo 1">
-                <div class="slide-caption">Keynote Session by Dr Zahari Othman</div>
+              <div>
+                <span class="fact-label">Speaker</span>
+                <strong>Dr Zahari Othman</strong>
               </div>
 
-              <!-- Slide 2 -->
-              <div class="slide">
-                <img src="images/industry-talk-2.jpg" alt="Industry Talk Photo 2">
-                <div class="slide-caption">Q&A and Group Interaction</div>
+              <div>
+                <span class="fact-label">Organisation</span>
+                <strong>Centre for Teaching Thinking and Innovation (CenT-TI)</strong>
+              </div>
+
+              <div>
+                <span class="fact-label">Location</span>
+                <strong>UTM Skudai, Johor</strong>
+              </div>
+
+              <div>
+                <span class="fact-label">Main Topics</span>
+                <strong>HOTS, Cognition, Metacognition and Creative Thinking</strong>
               </div>
 
             </div>
 
-            <!-- Slide Dots Indicator -->
-            <div class="slider-dots">
-              <span class="dot active" onclick="currentSlide(0)"></span>
-              <span class="dot" onclick="currentSlide(1)"></span>
-            </div>
-          </div>
+            <h4>Key Topics</h4>
 
-        </div>
-      </article>
+            <ul>
+              <li>Higher-Order Thinking Skills (HOTS)</li>
+              <li>Cognition and metacognition</li>
+              <li>Creative thinking and problem-solving</li>
+            </ul>
+
+            <h4>Event Photos</h4>
+
+            <!-- Interactive Image Slider -->
+            <div class="slider-container" aria-roledescription="carousel" aria-label="Industry Talk photos">
+              <div class="slider-wrapper">
+
+                <div class="slide active">
+                  <img src="images/industry-talk-1.jpg" alt="Dr Zahari Othman delivering the keynote session at the Industry Talk">
+                  <div class="slide-caption">Keynote Session by Dr Zahari Othman</div>
+                </div>
+
+                <div class="slide">
+                  <img src="images/industry-talk-2.jpg" alt="Students taking part in the question and answer session">
+                  <div class="slide-caption">Q&amp;A and Group Interaction</div>
+                </div>
+
+              </div>
+
+              <button class="slider-arrow slider-prev" type="button" aria-label="Previous photo">‹</button>
+              <button class="slider-arrow slider-next" type="button" aria-label="Next photo">›</button>
+
+              <div class="slider-controls">
+                <button class="slider-pause" type="button" aria-label="Pause automatic slideshow">❚❚</button>
+                <div class="slider-dots">
+                  <button class="dot active" type="button" aria-label="Show photo 1"></button>
+                  <button class="dot" type="button" aria-label="Show photo 2"></button>
+                </div>
+              </div>
+            </div>
+            <p class="hint">Tip: click a photo to enlarge it.</p>
+
+            <a class="reflection-link" href="#reflection-talk1">Read my reflection →</a>
+
+          </div>
+        </article>
+
+        <!-- Artifact 2: Lifecycle video -->
+        <article class="artifact-card" id="lifecycle-video" data-type="video">
+
+          <div class="artifact-number">02</div>
+
+          <div class="artifact-body">
+
+            <div class="artifact-meta">
+              <span>VIDEO ASSIGNMENT</span>
+              <span class="status status-completed">Completed</span>
+              <span class="status status-group">Group of 4</span>
+              <span class="clo-chip">CLO2</span>
+            </div>
+
+            <h3>Video: Data Engineering Lifecycle</h3>
+
+            <p>
+              This video assignment allowed me to explore computing concepts and apply the knowledge gained
+              throughout the course. Through this project, I developed a better understanding of the selected
+              topic and its practical applications.
+            </p>
+
+            <div class="video-frame" data-video-id="3MiZSAVTChw">
+              <button class="video-play" type="button" aria-label="Play video: Data Engineering Lifecycle">
+                <img src="https://i.ytimg.com/vi/3MiZSAVTChw/hqdefault.jpg" alt="" loading="lazy">
+                <span class="play-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </button>
+            </div>
+            <p class="hint">
+              Video hosted on YouTube.
+              <a href="https://www.youtube.com/watch?v=3MiZSAVTChw" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+            </p>
+
+            <div class="two-col">
+              <div>
+                <h4>Project Objectives</h4>
+                <ul>
+                  <li>Develop a deeper understanding of the assigned topic.</li>
+                  <li>Apply theoretical knowledge to practical examples.</li>
+                  <li>Improve communication and presentation skills.</li>
+                  <li>Strengthen teamwork and collaboration.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Learning Outcomes</h4>
+                <p>
+                  This assignment helped me improve my understanding of computing concepts and develop my
+                  ability to communicate technical information clearly. It also gave me valuable experience
+                  in completing academic projects through collaboration and practical learning.
+                </p>
+              </div>
+            </div>
+
+            <a class="reflection-link" href="#reflection-video">Read my reflection →</a>
+
+          </div>
+        </article>
+
+        <!-- Artifact 3: Industry Talk 2 (ORTECH) -->
+        <article class="artifact-card" id="ortech-talk" data-type="talk">
+
+          <div class="artifact-number">03</div>
+
+          <div class="artifact-body">
+
+            <div class="artifact-meta">
+              <span>INDUSTRY INSIGHTS</span>
+              <span class="status status-completed">Participated</span>
+              <span class="status status-group">Group of 4</span>
+              <span class="clo-chip">CLO1</span>
+              <span class="clo-chip">CLO2</span>
+            </div>
+
+            <h3>Industry Talk 2: ORTECH</h3>
+
+            <p>
+              This industry talk introduced me to practical insights into data engineering and its applications
+              in the industry. The session helped me understand the different stages of a data engineering
+              project and how technical knowledge is applied in real-world working environments.
+            </p>
+
+            <div class="talk-details">
+              <div>
+                <span class="fact-label">Speaker</span>
+                <strong>Encik Muhammad Haziq</strong>
+              </div>
+
+              <div>
+                <span class="fact-label">Position</span>
+                <strong>Manager, Analytics Engineering, ORTECH</strong>
+              </div>
+
+              <div>
+                <span class="fact-label">Date and Time</span>
+                <strong>24 November 2026, 10:15 AM</strong>
+              </div>
+
+              <div>
+                <span class="fact-label">Venue</span>
+                <strong>DK7, Block N24</strong>
+              </div>
+
+              <div>
+                <span class="fact-label">Session</span>
+                <strong>Case Study: ORTECH</strong>
+              </div>
+
+              <div>
+                <span class="fact-label">Participants</span>
+                <strong>Lecturers and students</strong>
+              </div>
+            </div>
+
+            <figure class="poster">
+              <img class="zoomable" src="images/ortech-poster.jpg" alt="Event poster for the Industry Talk, Case Study: ORTECH, on 24 November 2026 at DK7, Block N24, with speaker Muhammad Haziq, Manager, Analytics Engineering, ORTECH">
+              <figcaption>Event poster for the talk (click to enlarge).</figcaption>
+            </figure>
+
+            <h4>Key Learning Areas</h4>
+
+            <div class="tag-list tag-list-static">
+              <span>Data Engineering Project Lifecycle</span>
+              <span>Data Architecture and System Design</span>
+              <span>Data Orchestration and Workflow Management</span>
+              <span>Data Processing and Deployment</span>
+              <span>Industry Practices and Technical Challenges</span>
+            </div>
+
+            <h4>Knowledge Gained</h4>
+
+            <p>
+              I gained a better understanding of how data engineering projects are organised and implemented.
+              I learned that successful data engineering involves more than programming and data processing.
+              It also requires proper planning, suitable architecture, workflow coordination and continuous
+              improvement.
+            </p>
+
+            <h4>Learning Outcomes</h4>
+
+            <ul>
+              <li>Better understanding of industry data engineering practices.</li>
+              <li>Improved awareness of the project lifecycle.</li>
+              <li>Stronger connection between academic knowledge and practical applications.</li>
+              <li>Motivation to develop further technical and professional skills.</li>
+            </ul>
+
+            <a class="reflection-link" href="#reflection-ortech">Read my reflection →</a>
+
+          </div>
+        </article>
+
+      </div>
     </section>
 
     <!-- D. Reflection on Artifacts -->
-    <section class="section section-tinted" id="reflections">
+    <section class="section section-tinted reveal" id="reflections">
 
       <div class="section-heading">
         <p class="eyebrow">04 / LEARNING THROUGH PRACTICE</p>
@@ -265,68 +636,256 @@
         <h2>Reflection on Artifacts</h2>
 
         <p>
-          My reflection on the knowledge and ideas gained from
-          the Industry Talk.
+          What I learned from each artifact, how it connects to the course, and what I would improve.
+          Select a reflection to open it.
         </p>
       </div>
 
-      <article class="reflection-example">
+      <div class="reflection-list">
 
-        <p class="eyebrow">INDUSTRY TALK REFLECTION</p>
+        <!-- Reflection 1 -->
+        <details class="reflection" id="reflection-talk1" open>
+          <summary>
+            <span class="reflection-heading">
+              <span class="eyebrow">INDUSTRY TALK 1 REFLECTION</span>
+              <span class="reflection-title">Metacognitive Learning and Creative Thinking</span>
+            </span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
 
-        <h3>Metacognitive Learning and Creative Thinking</h3>
+          <div class="reflection-body">
+            <div class="glance">
+              <div><span class="fact-label">Concept</span><strong>Metacognition, HOTS, creative thinking</strong></div>
+              <div><span class="fact-label">CLO link</span><strong>CLO3 · Innovation theme</strong></div>
+              <div><span class="fact-label">Next step</span><strong>Practise problem-solving and evaluate my decisions</strong></div>
+            </div>
 
-        <p>
-          Through this Industry Talk by Dr Zahari Othman, I learned
-          about Higher-Order Thinking Skills (HOTS), cognition,
-          metacognition and creative thinking. These topics helped
-          me understand that learning is not only about receiving
-          information, but also about thinking carefully, evaluating
-          ideas and understanding my own thinking process.
-        </p>
+            <p>
+              Through this Industry Talk by Dr Zahari Othman, I learned
+              about Higher-Order Thinking Skills (HOTS), cognition,
+              metacognition and creative thinking. These topics helped
+              me understand that learning is not only about receiving
+              information, but also about thinking carefully, evaluating
+              ideas and understanding my own thinking process.
+            </p>
 
-        <p>
-          I found metacognition especially meaningful because it
-          encourages me to reflect on how I approach a problem,
-          identify what I understand and consider how I can improve.
-          As a Data Engineering student, this way of thinking can
-          help me approach technical challenges more systematically.
-        </p>
+            <p>
+              I found metacognition especially meaningful because it
+              encourages me to reflect on how I approach a problem,
+              identify what I understand and consider how I can improve.
+              As a Data Engineering student, this way of thinking can
+              help me approach technical challenges more systematically.
+            </p>
 
-        <p>
-          I can also connect creative thinking with cloud computing.
-          When working with cloud technologies, there may be
-          different ways to design a solution, manage data or
-          solve a technical problem. Creative thinking encourages
-          me to consider different approaches instead of relying
-          on only one solution.
-        </p>
+            <p>
+              I can also connect creative thinking with cloud computing.
+              When working with cloud technologies, there may be
+              different ways to design a solution, manage data or
+              solve a technical problem. Creative thinking encourages
+              me to consider different approaches instead of relying
+              on only one solution.
+            </p>
 
-        <p>
-          In the future, I would like to improve my problem-solving
-          skills by practising more, reviewing my decisions and
-          learning to evaluate different solutions. This talk
-          reminded me that being a good computing student involves
-          not only technical knowledge, but also the ability to
-          think critically and creatively.
-        </p>
+            <p>
+              In the future, I would like to improve my problem-solving
+              skills by practising more, reviewing my decisions and
+              learning to evaluate different solutions. This talk
+              reminded me that being a good computing student involves
+              not only technical knowledge, but also the ability to
+              think critically and creatively.
+            </p>
+          </div>
+        </details>
 
-      </article>
+        <!-- Reflection 2 -->
+        <details class="reflection" id="reflection-video">
+          <summary>
+            <span class="reflection-heading">
+              <span class="eyebrow">LIFECYCLE VIDEO REFLECTION</span>
+              <span class="reflection-title">Explaining the Data Engineering Lifecycle</span>
+            </span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+
+          <div class="reflection-body">
+            <div class="glance">
+              <div><span class="fact-label">Concept</span><strong>Data engineering lifecycle</strong></div>
+              <div><span class="fact-label">CLO link</span><strong>CLO2 · Lifecycle theme</strong></div>
+              <div><span class="fact-label">Next step</span><strong>Support each stage with a worked example</strong></div>
+            </div>
+
+            <!-- EDIT: check every sentence below and change it so it matches what really happened in your video project. -->
+            <p>
+              Making this video let me apply what I learned in the course to a practical topic: how data moves
+              through the data engineering lifecycle, from where it is created to where it delivers value.
+              Explaining each stage in my own words showed me which parts I understood well and which parts I
+              still needed to study.
+            </p>
+
+            <p>
+              One challenge was communicating technical information clearly to a viewer who does not already know
+              the topic, while also working with the other three members of my group so that the video felt like one connected explanation.
+              This improved my communication and presentation skills as well as my teamwork.
+            </p>
+
+            <p>
+              This work supports CLO2 because it required me to describe a basic data engineering lifecycle and
+              how its stages connect. If I made the video again, I would add a concrete example that follows one
+              dataset through every stage, so that the lifecycle is easier to picture.
+            </p>
+          </div>
+        </details>
+
+        <!-- Reflection 3 -->
+        <details class="reflection" id="reflection-ortech">
+          <summary>
+            <span class="reflection-heading">
+              <span class="eyebrow">INDUSTRY TALK 2 REFLECTION</span>
+              <span class="reflection-title">Connecting Study with Real Data Engineering Practice</span>
+            </span>
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+
+          <div class="reflection-body">
+            <div class="glance">
+              <div><span class="fact-label">Concept</span><strong>Project lifecycle, architecture, orchestration</strong></div>
+              <div><span class="fact-label">CLO link</span><strong>CLO1 and CLO2 · Landscape, Ecosystem, Lifecycle</strong></div>
+              <div><span class="fact-label">Next step</span><strong>Build programming, problem-solving and data systems knowledge</strong></div>
+            </div>
+
+            <p>
+              This industry talk helped me connect my academic learning with real-world data engineering
+              practices. I learned how a data engineering project is organised, from the project lifecycle and
+              data architecture to orchestration, processing and deployment.
+            </p>
+
+            <p>
+              My main realisation was that developing technical skills is important, but understanding the
+              overall project workflow is equally valuable. Successful data engineering involves more than
+              programming and data processing. It also needs planning, suitable architecture, coordination
+              between workflow steps and continuous improvement. This links to CLO1, because it shows how
+              different components work together as a system, and to CLO2, because it shows the stages of a
+              data engineering workflow.
+            </p>
+
+            <p>
+              The session encouraged me to keep improving my programming knowledge, problem-solving skills and
+              understanding of data systems as I progress through my studies. As a next step, I would like to
+              practise these ideas on a small project of my own, so that I experience the workflow instead of only
+              hearing about it.
+            </p>
+          </div>
+        </details>
+
+      </div>
     </section>
 
-    <!-- E. Course Learning Summary: Content to be added later -->
-    <section class="section" id="summary">
+    <!-- E. Course Learning Summary -->
+    <section class="section reveal" id="summary">
       <div class="section-heading">
-        <p class="eyebrow">WHAT I HAVE LEARNED</p>
+        <p class="eyebrow">05 / WHAT I HAVE LEARNED</p>
         <h2>Course Learning Summary</h2>
+        <p>
+          A short look back at the knowledge and skills I have gained so far in SCST1133,
+          and where I want to grow next.
+        </p>
+      </div>
+
+      <div class="summary-quote">
+        <p>
+          I learned that data engineering is more than programming and processing data. It also depends on
+          planning, suitable architecture, workflow coordination and continuous improvement, and on
+          thinking carefully about how I solve problems.
+        </p>
+      </div>
+
+      <div class="summary-grid">
+
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">💡</div>
+          <h3>Knowledge gained</h3>
+          <ul>
+            <li>How a data engineering project moves through its lifecycle.</li>
+            <li>Why architecture, orchestration and deployment matter in industry.</li>
+            <li>What HOTS, cognition and metacognition mean for my own learning.</li>
+          </ul>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">🛠️</div>
+          <h3>Skills developed</h3>
+          <ul>
+            <li>Explaining technical ideas clearly in a video.</li>
+            <li>Working with others on an academic project.</li>
+            <li>Building and publishing a website with HTML, CSS, JavaScript and GitHub.</li>
+          </ul>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-icon" aria-hidden="true">🎯</div>
+          <h3>Areas to develop</h3>
+          <ul>
+            <li>Programming skills, especially in C++ and Java.</li>
+            <li>Problem-solving and evaluating different solutions.</li>
+            <li>Understanding data systems and cloud technologies in more depth.</li>
+          </ul>
+        </article>
+
       </div>
     </section>
 
-    <!-- F. Sources and Acknowledgements: Content to be added later -->
-    <section class="section" id="sources">
+    <!-- F. Sources and Acknowledgements -->
+    <section class="section section-tinted reveal" id="sources">
       <div class="section-heading">
-        <p class="eyebrow">REFERENCES</p>
+        <p class="eyebrow">06 / REFERENCES</p>
         <h2>Sources &amp; Acknowledgements</h2>
+        <p>Credit for the materials, tools and help used in this portfolio.</p>
+      </div>
+
+      <div class="sources-grid">
+
+        <article class="source-card">
+          <h3>Images and logos</h3>
+          <ul>
+            <li>UTM logos: © Universiti Teknologi Malaysia, shown without changes to identify my university.</li>
+            <li>Profile photo: my own photo.</li>
+            <li>Industry Talk 1 event photos: taken by me, except the group photo, which was taken by someone else during the event.</li>
+            <li>Industry Talk 2 poster: event poster for the ORTECH talk, created by the event organiser and shown here as evidence of the session.</li>
+            <li>Video thumbnail: provided by YouTube for my own video.</li>
+          </ul>
+        </article>
+
+        <article class="source-card">
+          <h3>Code and tools</h3>
+          <ul>
+            <li><a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer">Devicon</a> (MIT licence) for the skill icons.</li>
+            <li>GitHub and GitHub Pages for storing and publishing this website.</li>
+            <li>YouTube for hosting my lifecycle video.</li>
+            <li>HTML, CSS and JavaScript written for this portfolio, with the AI support described below.</li>
+          </ul>
+        </article>
+
+        <article class="source-card">
+          <h3>Course content</h3>
+          <ul>
+            <li>Industry Talk 1: Dr Zahari Othman, Centre for Teaching Thinking and Innovation (CenT-TI), UTM.</li>
+            <li>Industry Talk 2: Encik Muhammad Haziq, Manager, Analytics Engineering, ORTECH.</li>
+            <li>The industry talk and video assignments were completed in groups of four. This portfolio is my own individual work.</li>
+            <li>SCST1133 Data Engineering Ecosystem course materials, UTM.</li>
+          </ul>
+        </article>
+
+        <article class="source-card source-card-highlight">
+          <h3>Use of AI tools</h3>
+          <p>
+            I used Claude, an AI assistant made by Anthropic, to help improve this website. It helped me
+            redesign the layout and write the JavaScript for the light/dark theme, the learning journey tabs,
+            the artifact filter and the video player, and it helped me organise and tidy the wording of my
+            reflections. The experiences, ideas and learning described here are my own, and I checked and
+            edited the final content myself.
+          </p>
+        </article>
+
       </div>
     </section>
 
@@ -363,46 +922,16 @@
 
   </footer>
 
-  <!-- 1. Typing Effect Script -->
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-  <script>
-    var typed = new Typed('.typing-text', {
-      strings: ['Data Engineering Student.', 'C++ & Java Learner.', 'Problem Solver.'],
-      typeSpeed: 50,
-      backSpeed: 30,
-      backDelay: 1500,
-      loop: true
-    });
-  </script>
+  <!-- Floating back-to-top button -->
+  <button class="to-top" type="button" aria-label="Back to top">↑</button>
 
-  <!-- 2. Auto-playing Image Carousel Script -->
-  <script>
-    let slideIndex = 0;
-    const slides = document.querySelectorAll('.slide');
-    const dots = document.querySelectorAll('.dot');
+  <!-- Photo lightbox -->
+  <dialog class="lightbox" aria-label="Enlarged photo">
+    <button class="lightbox-close" type="button" aria-label="Close enlarged photo">×</button>
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
 
-    function showSlide(index) {
-      slides.forEach((slide, i) => {
-        slide.classList.remove('active');
-        dots[i].classList.remove('active');
-      });
-      slides[index].classList.add('active');
-      dots[index].classList.add('active');
-    }
-
-    function nextSlide() {
-      slideIndex = (slideIndex + 1) % slides.length;
-      showSlide(slideIndex);
-    }
-
-    function currentSlide(index) {
-      slideIndex = index;
-      showSlide(slideIndex);
-    }
-
-    // Auto switch image every 3.5 seconds
-    setInterval(nextSlide, 3500);
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
