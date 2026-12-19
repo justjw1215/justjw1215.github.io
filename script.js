@@ -20,7 +20,7 @@
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    themeMeta.content = theme === "dark" ? "#0b1120" : "#ffffff";
+    themeMeta.content = theme === "dark" ? "#101a28" : "#f7faff";
     if (themeButton) {
       themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
       themeButton.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
@@ -33,7 +33,7 @@
     themeButton.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
+      try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
     });
   }
 
@@ -359,4 +359,34 @@
   window.addEventListener("afterprint", function () {
     reflectionBoxes.forEach(function (box, i) { box.open = openBefore[i]; });
   });
+
+  /* ---------- 13. SUBTLE POINTER INTERACTIONS ---------- */
+  // A soft light follows the pointer over work cards on desktop.
+  // This is decorative only and is disabled for reduced-motion/touch users.
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$(".artifact-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--spot-x", (event.clientX - rect.left) + "px");
+        card.style.setProperty("--spot-y", (event.clientY - rect.top) + "px");
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.removeProperty("--spot-x");
+        card.style.removeProperty("--spot-y");
+      });
+    });
+
+    // The hero glow responds gently to pointer movement.
+    var hero = $(".hero");
+    if (hero) {
+      hero.addEventListener("pointermove", function (event) {
+        var rect = hero.getBoundingClientRect();
+        var x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+        var y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+        hero.style.setProperty("--hero-x", x.toFixed(1) + "%");
+        hero.style.setProperty("--hero-y", y.toFixed(1) + "%");
+      });
+    }
+  }
+
 })();
