@@ -2230,68 +2230,57 @@ body {
   .hero-note::after { animation: none; }
 }
 
-/* ---------- Industry Talk poster gallery additions ---------- */
-.talk-poster {
+/* ---------- Layout tidy-up: consistent image and media sizes ---------- */
+
+/* All three event posters share one size, aligned with the text */
+.poster,
+.poster.talk-poster {
   width: min(100%, 390px);
   margin: 12px 0 24px;
 }
 
-.talk-poster img {
+.poster img {
   width: 100%;
-  max-width: 390px;
-  max-height: 620px;
-  object-fit: contain;
-  object-position: top center;
+  height: auto;
   background: var(--surface-2);
-  border-radius: 14px;
-  cursor: zoom-in;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.talk-poster img:hover {
+.poster img:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-lg);
 }
 
-@media (max-width: 650px) {
-  .talk-poster {
-    width: 100%;
-    max-width: 360px;
-  }
-  .talk-poster img {
-    max-height: 540px;
-  }
+.poster figcaption { text-align: center; }
+
+/* Photo slider and video: same width, same left edge, height follows width */
+.slider-container,
+.video-frame {
+  max-width: 760px;
+  margin: 12px 0 0;
 }
 
-
-/* Fix: keep all Industry Talk event posters consistently sized */
-#selected-work .poster,
-#selected-work figure.poster,
-.poster.talk-poster {
-  width: min(100%, 390px);
-  max-width: 390px;
-  margin: 12px auto 24px;
-}
-#selected-work .poster img,
-.poster.talk-poster img {
-  display: block;
-  width: 100%;
-  max-width: 390px;
-  max-height: 620px;
+.slider-container {
   height: auto;
-  object-fit: contain;
-  object-position: center top;
+  aspect-ratio: 3 / 2;
 }
+
+/* An odd last item fills the row instead of leaving a gap */
+.talk-details > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Footer logo keeps its own size */
+.brand.footer-brand img { width: 110px; max-height: none; }
+
 @media (max-width: 650px) {
-  #selected-work .poster,
-  #selected-work figure.poster,
-  .poster.talk-poster {
-    width: min(100%, 340px);
-    max-width: 340px;
-  }
-  #selected-work .poster img,
-  .poster.talk-poster img {
-    max-width: 100%;
-    max-height: 540px;
-  }
+  .slider-container { height: auto; aspect-ratio: 4 / 3; }
+  .poster,
+  .poster.talk-poster { width: min(100%, 340px); }
 }
+
+/* Phones and tablets: stack the profile in one column */
+@media (max-width: 868px) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Selected Work is too tall for the fade-in to trigger on small phones, so always show it */
+.js #work.reveal { opacity: 1; transform: none; }
